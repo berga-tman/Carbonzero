@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calcule sua pegada de carbono e descubra seu impacto no efeito estufa com a calculadora Carbonzero. Obtenha dicas praticas para reduzir suas emissoes.">
+    <title>Carbonzero - Calculadora de Pegada de Carbono</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div class="glow-bg"></div>
+    
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <span class="logo-text">CARBON<span class="logo-highlight">ZERO</span></span>
+            </div>
+            <p class="subtitle">Descubra sua contribuicao para o efeito estufa e o numero de arvores necessarias para compensar sua pegada.</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="dashboard-grid">
+            <!-- Left Side: Interactive Questionnaire -->
+            <section class="calculator-card glass-panel" id="questionnaire-card">
+                <nav class="step-navigation" aria-label="Navegacao das Etapas">
+                    <button class="step-tab active" data-step="transport" id="tab-transport">
+                        <svg class="tab-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="3" width="15" height="13" rx="2" ry="2"/>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                            <circle cx="5.5" cy="18.5" r="2.5"/>
+                            <circle cx="18.5" cy="18.5" r="2.5"/>
+                        </svg>
+                        <span>Transporte</span>
+                    </button>
+                    <button class="step-tab" data-step="energy" id="tab-energy">
+                        <svg class="tab-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                        <span>Energia</span>
+                    </button>
+                    <button class="step-tab" data-step="food" id="tab-food">
+                        <svg class="tab-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            <path d="M12 12c-2-2.67-4-4.33-6-4.33a3.67 3.67 0 0 0-3.67 3.67c0 4 5 7.67 9.67 10.66"/>
+                            <path d="M12 12c2-2.67 4-4.33 6-4.33a3.67 3.67 0 0 1 3.67 3.67c0 4-5 7.67-9.67 10.66"/>
+                        </svg>
+                        <span>Alimentacao</span>
+                    </button>
+                    <button class="step-tab" data-step="waste" id="tab-waste">
+                        <svg class="tab-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            <line x1="10" y1="11" x2="10" y2="17"/>
+                            <line x1="14" y1="11" x2="14" y2="17"/>
+                        </svg>
+                        <span>Residuos</span>
+                    </button>
+                </nav>
+
+                <div class="steps-content">
+                    <!-- Step 1: Transport -->
+                    <div class="step-pane active" id="pane-transport">
+                        <h2 class="step-title">Habitos de Transporte</h2>
+                        <p class="step-description">Selecione como voce se desloca no dia a dia e a distancia percorrida.</p>
+                        
+                        <div class="input-group">
+                            <div class="input-header">
+                                <label for="input-car-dist">Distancia semanal de carro</label>
+                                <span class="input-value" id="val-car-dist">150 km</span>
+                            </div>
+                            <input type="range" id="input-car-dist" min="0" max="1000" step="10" value="150" class="custom-slider">
+                        </div>
+
+                        <div class="input-group" id="car-type-group">
+                            <label class="input-label">Tipo de Combustivel do Veiculo</label>
+                            <div class="button-selector">
+                                <button class="select-btn active" data-value="gasoline" type="button">Gasolina</button>
+                                <button class="select-btn" data-value="ethanol" type="button">Etanol</button>
+                                <button class="select-btn" data-value="diesel" type="button">Diesel</button>
+                                <button class="select-btn" data-value="electric" type="button">Eletrico</button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <div class="input-header">
+                                <label for="input-transit-dist">Uso semanal de transporte publico</label>
+                                <span class="input-value" id="val-transit-dist">50 km</span>
+                            </div>
+                            <input type="range" id="input-transit-dist" min="0" max="500" step="5" value="50" class="custom-slider">
+                        </div>
+
+                        <div class="input-group">
+                            <div class="input-header">
+                                <label for="input-flight-hours">Horas de voo por ano</label>
+                                <span class="input-value" id="val-flight-hours">5 horas</span>
+                            </div>
+                            <input type="range" id="input-flight-hours" min="0" max="100" step="1" value="5" class="custom-slider">
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Energy -->
+                    <div class="step-pane" id="pane-energy">
+                        <h2 class="step-title">Energia Residencial</h2>
+                        <p class="step-description">Informe o consumo medio de energia eletrica e gas na sua residencia.</p>
+
+                        <div class="input-group">
+                            <div class="input-header">
+                                <label for="input-electricity">Consumo mensal de energia eletrica</label>
+                                <span class="input-value" id="val-electricity">180 kWh</span>
+                            </div>
+                            <input type="range" id="input-electricity" min="0" max="1000" step="10" value="180" class="custom-slider">
+                        </div>
+
+                        <div class="input-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="input-solar">
+                                <span class="custom-checkbox"></span>
+                                <span class="checkbox-label">Minha residencia possui energia solar ou fonte 100% renovavel</span>
+                            </label>
+                        </div>
+
+                        <div class="input-group">
+                            <div class="input-header">
+                                <label for="input-gas">Consumo mensal de gas de cozinha (botijao de 13kg)</label>
+                                <span class="input-value" id="val-gas">0.5 botijao</span>
+                            </div>
+                            <input type="range" id="input-gas" min="0" max="5" step="0.1" value="0.5" class="custom-slider">
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Food -->
+                    <div class="step-pane" id="pane-food">
+                        <h2 class="step-title">Perfil Alimentar</h2>
+                        <p class="step-description">Seus habitos de alimentacao tem um impacto significativo nas emissoes globais.</p>
+
+                        <div class="input-group">
+                            <label class="input-label">Qual o seu tipo de dieta principal?</label>
+                            <div class="vertical-selector">
+                                <button class="vertical-btn active" data-value="meat-heavy">
+                                    <span class="btn-title">Consumo frequente de carne vermelha</span>
+                                    <span class="btn-sub">Consome carne bovina ou suina quase todos os dias</span>
+                                </button>
+                                <button class="vertical-btn" data-value="meat-medium">
+                                    <span class="btn-title">Consumo moderado de carnes</span>
+                                    <span class="btn-sub">Prefere aves e peixes ou consome carne poucas vezes na semana</span>
+                                </button>
+                                <button class="vertical-btn" data-value="vegetarian">
+                                    <span class="btn-title">Vegetariano</span>
+                                    <span class="btn-sub">Nao consome carnes de nenhum tipo, mas consome ovos e laticinios</span>
+                                </button>
+                                <button class="vertical-btn" data-value="vegan">
+                                    <span class="btn-title">Vegano</span>
+                                    <span class="btn-sub">Alimentacao 100% baseada em vegetais, sem nenhum derivado animal</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="input-local-food">
+                                <span class="custom-checkbox"></span>
+                                <span class="checkbox-label">Prefiro alimentos produzidos localmente e da estacao</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Waste -->
+                    <div class="step-pane" id="pane-waste">
+                        <h2 class="step-title">Gerenciamento de Residuos</h2>
+                        <p class="step-description">Como voce lida com a reciclagem e descarte de lixo domestico.</p>
+
+                        <div class="input-group">
+                            <label class="input-label">Quais materiais voce separa para reciclagem?</label>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="recycle-plastic" checked>
+                                    <span class="custom-checkbox"></span>
+                                    <span class="checkbox-label">Plastico</span>
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="recycle-paper" checked>
+                                    <span class="custom-checkbox"></span>
+                                    <span class="checkbox-label">Papel / Papelao</span>
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="recycle-glass">
+                                    <span class="custom-checkbox"></span>
+                                    <span class="checkbox-label">Vidro</span>
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="recycle-metal">
+                                    <span class="custom-checkbox"></span>
+                                    <span class="checkbox-label">Metal</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <div class="input-header">
+                                <label for="input-waste-vol">Volume de lixo nao reciclavel produzido por semana</label>
+                                <span class="input-value" id="val-waste-vol">Medio (1 a 2 sacolas)</span>
+                            </div>
+                            <input type="range" id="input-waste-vol" min="1" max="3" step="1" value="2" class="custom-slider">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <button class="action-btn secondary-btn" id="btn-prev" disabled>Anterior</button>
+                    <button class="action-btn primary-btn" id="btn-next">Proximo</button>
+                </div>
+            </section>
+
+            <!-- Right Side: Real-time Dashboard -->
+            <section class="results-card glass-panel" id="results-panel">
+                <h2 class="results-title">Sua Pegada Anual</h2>
+                
+                <div class="chart-container">
+                    <svg viewBox="0 0 100 100" class="donut-svg">
+                        <circle cx="50" cy="50" r="40" class="chart-bg-circle"/>
+                        <circle cx="50" cy="50" r="40" class="chart-progress-circle" id="chart-transport-segment"/>
+                        <circle cx="50" cy="50" r="40" class="chart-progress-circle" id="chart-energy-segment"/>
+                        <circle cx="50" cy="50" r="40" class="chart-progress-circle" id="chart-food-segment"/>
+                        <circle cx="50" cy="50" r="40" class="chart-progress-circle" id="chart-waste-segment"/>
+                    </svg>
+                    <div class="chart-overlay">
+                        <span class="total-number" id="val-total-emissions">0.0</span>
+                        <span class="total-unit">t CO2e / ano</span>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-box box-green">
+                        <span class="metric-label">Arvores a plantar</span>
+                        <span class="metric-val" id="val-trees-count">0</span>
+                        <span class="metric-desc">Para neutralizar suas emissoes</span>
+                    </div>
+                    <div class="metric-box box-blue">
+                        <span class="metric-label">Comparacao</span>
+                        <span class="metric-val" id="val-comparison-pct">0%</span>
+                        <span class="metric-desc">Em relacao a media nacional</span>
+                    </div>
+                </div>
+
+                <div class="legend-container">
+                    <div class="legend-item" data-category="transport">
+                        <span class="legend-color color-transport"></span>
+                        <span class="legend-name">Transporte</span>
+                        <span class="legend-val" id="legend-val-transport">0.0 t</span>
+                    </div>
+                    <div class="legend-item" data-category="energy">
+                        <span class="legend-color color-energy"></span>
+                        <span class="legend-name">Energia</span>
+                        <span class="legend-val" id="legend-val-energy">0.0 t</span>
+                    </div>
+                    <div class="legend-item" data-category="food">
+                        <span class="legend-color color-food"></span>
+                        <span class="legend-name">Alimentacao</span>
+                        <span class="legend-val" id="legend-val-food">0.0 t</span>
+                    </div>
+                    <div class="legend-item" data-category="waste">
+                        <span class="legend-color color-waste"></span>
+                        <span class="legend-name">Residuos</span>
+                        <span class="legend-val" id="legend-val-waste">0.0 t</span>
+                    </div>
+                </div>
+
+                <hr class="separator">
+
+                <div class="tips-section">
+                    <h3 class="tips-title">Dicas para reduzir seu impacto</h3>
+                    <ul class="tips-list" id="tips-list-container">
+                        <!-- Dynamic list of recommendations -->
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-container">
+            <p>Carbonzero - Calculadora baseada no Protocolo GHG e fatores de emissao padrão de gases do efeito estufa.</p>
+        </div>
+    </footer>
+</body>
+</html>

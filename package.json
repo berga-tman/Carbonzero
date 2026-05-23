@@ -1,0 +1,16 @@
+{
+  "name": "carbonzero",
+  "version": "1.0.0",
+  "description": "Calculadora de pegada de carbono",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server ."
+  },
+  "keywords": [
+    "carbon",
+    "footprint",
+    "calculator"
+  ],
+  "author": "",
+  "license": "ISC"
+}
